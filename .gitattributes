@@ -1,0 +1,43 @@
+# ============================================================
+# 默认全部按二进制处理
+# ------------------------------------------------------------
+# 本仓库以 SolidWorks 二进制文件为主。任何自动行尾转换（core.autocrlf）
+# 都可能改写 OLE 复合文档的内部字节，轻则文件损坏打不开，重则装配体引用丢失。
+# 因此这里把默认设为 -text，只有明确是纯文本的扩展名才单独放开。
+# ============================================================
+*                    -text
+
+# ---- SolidWorks 原生文件 ----
+*.SLDPRT             binary
+*.SLDASM             binary
+*.SLDDRW             binary
+*.SLDLFP             binary
+*.sldprt             binary
+*.sldasm             binary
+*.slddrw             binary
+
+# ---- 交换 / 加工文件 ----
+# STEP 有 ASCII 和二进制两种编码，一律按二进制存
+*.STEP               binary
+*.step               binary
+*.STP                binary
+*.stp                binary
+*.IGES               binary
+*.igs                binary
+# DXF 主体是文本，但含二进制组码段，同样禁止转换
+*.DXF                -text
+*.dxf                -text
+*.STL                binary
+*.3mf                binary
+
+# ---- 图片 ----
+*.png                binary
+*.PNG                binary
+*.jpg                binary
+*.JPG                binary
+
+# ---- 纯文本，统一 LF ----
+*.md                 text eol=lf
+*.txt                text eol=lf
+.gitignore           text eol=lf
+.gitattributes       text eol=lf
